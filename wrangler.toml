@@ -1,0 +1,28 @@
+name = "kiryana-worker-api"
+main = "src/index.ts"
+compatibility_date = "2026-04-18"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+STORE_NAME = "Your Store Name"
+STORE_TAGLINE = "Daily essentials delivered in minutes."
+DELIVERY_CHARGE = "40"
+AI_PROVIDER = "claude"
+
+[triggers]
+crons = ["30 17 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kiryana-db"
+database_id = "local-kiryana-db"
+
+[[kv_namespaces]]
+binding = "STORE_KV"
+id = "local-kiryana-kv"
+
+[ai]
+binding = "AI"
+
+[observability.logs]
+enabled = true
